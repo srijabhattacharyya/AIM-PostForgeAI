@@ -13,6 +13,7 @@ import { googleAI } from '@genkit-ai/googleai';
 
 const GenerateSocialMediaPostInputSchema = z.object({
   topic: z.string().describe('The topic of the social media post.'),
+  primaryGoal: z.string().describe('The primary goal of the social media post.'),
   platform: z
     .enum(['Facebook', 'LinkedIn', 'X'])
     .describe('The social media platform for the post.'),
@@ -47,6 +48,7 @@ const generateSocialMediaPostPrompt = ai.definePrompt({
   name: 'generateSocialMediaPostPrompt',
   input: {schema: z.object({
     topic: GenerateSocialMediaPostInputSchema.shape.topic,
+    primaryGoal: GenerateSocialMediaPostInputSchema.shape.primaryGoal,
     platform: GenerateSocialMediaPostInputSchema.shape.platform,
     wordCount: GenerateSocialMediaPostInputSchema.shape.wordCount,
     urlContent: z.string().optional().describe('Content extracted from the provided URL.'),
@@ -56,6 +58,7 @@ const generateSocialMediaPostPrompt = ai.definePrompt({
 
 **Input Data:**
 - **Topic:** {{{topic}}}
+- **Primary Goal:** {{{primaryGoal}}}
 - **Platform:** {{{platform}}}
 - **Word Count:** {{{wordCount}}}
 {{#if urlContent}}
@@ -111,6 +114,7 @@ const generateSocialMediaPostFlow = ai.defineFlow(
     
     const {output} = await generateSocialMediaPostPrompt({
       topic: input.topic,
+      primaryGoal: input.primaryGoal,
       platform: input.platform,
       wordCount: input.wordCount,
       urlContent,

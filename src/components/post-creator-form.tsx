@@ -22,6 +22,7 @@ import { Loader2, Sparkles, Link } from "lucide-react";
 
 const formSchema = z.object({
   topic: z.string().min(10, { message: "Topic must be at least 10 characters." }).max(200, { message: "Topic must be 200 characters or less." }),
+  primaryGoal: z.string().min(10, { message: "Primary Goal must be at least 10 characters." }).max(200, { message: "Primary Goal must be 200 characters or less." }),
   platform: z.enum(['Facebook', 'LinkedIn', 'X']),
   wordCount: z.coerce.number().int({ message: "Word count must be a whole number." }).min(10, { message: "Word count must be at least 10." }).max(500, { message: "Word count must be 500 or less." }),
   url: z.union([z.string().url({ message: "Please enter a valid URL." }), z.literal('')]),
@@ -36,6 +37,7 @@ export default function PostCreatorForm() {
     resolver: zodResolver(formSchema),
     defaultValues: {
       topic: "",
+      primaryGoal: "",
       platform: "LinkedIn",
       wordCount: 100,
       url: "",
@@ -89,7 +91,26 @@ export default function PostCreatorForm() {
                         <Textarea
                           placeholder="e.g., The future of renewable energy"
                           className="resize-none"
-                          rows={4}
+                          rows={3}
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                <FormField
+                  control={form.control}
+                  name="primaryGoal"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Primary Goal</FormLabel>
+                      <FormControl>
+                        <Textarea
+                          placeholder="e.g., Drive traffic to a new blog post"
+                          className="resize-none"
+                          rows={2}
                           {...field}
                         />
                       </FormControl>
