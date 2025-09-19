@@ -28,6 +28,9 @@ export async function generatePostAction(
     return { data: output, error: null };
   } catch (error) {
     console.error("Error generating social media post:", error);
+    if (error instanceof Error) {
+        return { data: null, error: error.message };
+    }
     return { data: null, error: "Failed to generate post. Please try again." };
   }
 }
