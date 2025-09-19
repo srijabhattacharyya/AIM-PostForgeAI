@@ -8,7 +8,7 @@
  */
 
 import {ai} from '@/ai/genkit';
-import {z} from 'genkit';
+import {z, extractText} from 'genkit';
 
 const GenerateSocialMediaPostInputSchema = z.object({
   topic: z.string().describe('The topic of the social media post.'),
@@ -20,6 +20,7 @@ const GenerateSocialMediaPostInputSchema = z.object({
     .int()
     .positive()
     .describe('The desired word count for the post.'),
+  url: z.string().url().optional().describe('An optional URL to fetch content from for context.'),
 });
 export type GenerateSocialMediaPostInput = z.infer<
   typeof GenerateSocialMediaPostInputSchema
@@ -41,13 +42,23 @@ export async function generateSocialMediaPost(
 
 const generateSocialMediaPostPrompt = ai.definePrompt({
   name: 'generateSocialMediaPostPrompt',
-  input: {schema: GenerateSocialMediaPostInputSchema},
+  input: {schema: z.object({
+    topic: GenerateSocialMediaPostInputSchema.shape.topic,
+    platform: GenerateSocialMediaPostInputSchema.shape.platform,
+    wordCount: GenerateSocialMediaPostInputSchema.shape.wordCount,
+    urlContent: z.string().optional().describe('Content extracted from the provided URL.'),
+  })},
   output: {schema: GenerateSocialMediaPostOutputSchema},
   prompt: `You are an expert social media manager. Generate a social media post and relevant hashtags based on the following information:
 
 Topic: {{{topic}}}
 Platform: {{{platform}}}
 Word Count: {{{wordCount}}}
+
+{{#if urlContent}}
+Use the following content from a URL as additional context:
+{{{urlContent}}}
+{{/if}}
 
 Post Content:
 Hashtags:`,
@@ -60,7 +71,26 @@ const generateSocialMediaPostFlow = ai.defineFlow(
     outputSchema: GenerateSocialMediaPostOutputSchema,
   },
   async input => {
-    const {output} = await generateSocialMediaPostPrompt(input);
+    let urlContent: string | undefined = undefined;
+    if (input.url) {
+      try {
+        const response = await fetch(input.url);
+        if (response.ok) {
+          const contentType = response.headers.get('content-type') || 'text/plain';
+          urlContent = await extractText({url: input.url, contentType});
+        }
+      } catch (e) {
+        console.error("Error fetching URL content: ", e);
+        // Fail silently and proceed without the URL content.
+      }
+    }
+    
+    const {output} = await generateSocialMediaPostPrompt({
+      topic: input.topic,
+      platform: input.platform,
+      wordCount: input.wordCount,
+      urlContent,
+    });
     return output!;
   }
 );

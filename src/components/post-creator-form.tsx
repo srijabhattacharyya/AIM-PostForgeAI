@@ -10,7 +10,7 @@ import type { GenerateSocialMediaPostOutput } from "@/ai/flows/generate-social-m
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage, FormDescription } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
@@ -18,12 +18,13 @@ import { useToast } from "@/hooks/use-toast";
 
 import PostPreview from "./post-preview";
 import HashtagList from "./hashtag-list";
-import { Loader2, Sparkles } from "lucide-react";
+import { Loader2, Sparkles, Link } from "lucide-react";
 
 const formSchema = z.object({
   topic: z.string().min(10, { message: "Topic must be at least 10 characters." }).max(200, { message: "Topic must be 200 characters or less." }),
   platform: z.enum(['Facebook', 'LinkedIn', 'X']),
   wordCount: z.coerce.number().int({ message: "Word count must be a whole number." }).min(10, { message: "Word count must be at least 10." }).max(500, { message: "Word count must be 500 or less." }),
+  url: z.union([z.string().url({ message: "Please enter a valid URL." }), z.literal('')]),
 });
 
 export default function PostCreatorForm() {
@@ -37,14 +38,21 @@ export default function PostCreatorForm() {
       topic: "",
       platform: "LinkedIn",
       wordCount: 100,
+      url: "",
     },
   });
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
     setIsLoading(true);
     setGeneratedPost(null);
+
+    const submissionData: any = { ...values };
+    if (!submissionData.url) {
+      delete submissionData.url;
+    }
+
     try {
-      const result = await generatePostAction(values);
+      const result = await generatePostAction(submissionData);
       if (result.error) {
         throw new Error(result.error);
       }
@@ -89,6 +97,25 @@ export default function PostCreatorForm() {
                     </FormItem>
                   )}
                 />
+
+                <FormField
+                  control={form.control}
+                  name="url"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Context URL (Optional)</FormLabel>
+                      <FormControl>
+                        <div className="relative">
+                           <Link className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                           <Input placeholder="https://example.com/article" {...field} className="pl-9"/>
+                        </div>
+                      </FormControl>
+                      <FormDescription>Provide a URL for additional context.</FormDescription>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <FormField
                     control={form.control}
