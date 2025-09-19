@@ -7,7 +7,7 @@ import { cn } from '@/lib/utils';
 const inter = Inter({ subsets: ['latin'], variable: '--font-body' });
 
 export const metadata: Metadata = {
-  title: 'PostForgeAI',
+  title: 'AIM PostForgeAI',
   description: 'Craft compelling social media posts in seconds with the power of AI.',
 };
 
