@@ -15,7 +15,7 @@ const GenerateSocialMediaPostInputSchema = z.object({
   topic: z.string().describe('The topic of the social media post.'),
   primaryGoal: z.string().describe('The primary goal of the social media post.'),
   platform: z
-    .enum(['Facebook', 'LinkedIn', 'X'])
+    .enum(['Facebook', 'LinkedIn', 'X', 'Instagram'])
     .describe('The social media platform for the post.'),
   wordCount: z
     .number()
@@ -72,7 +72,7 @@ Based on the provided input data, perform the following tasks and format your fi
 1.  **Generate a Social Media Post:**
     *   Create a post that is concise, engaging, and directly related to the \`Topic\`.
     *   Ensure the post's length is within the requested \`Word Count\`.
-    *   The tone should be professional and informative for LinkedIn, and more conversational and community-oriented for Facebook. For X, it should be very concise and punchy.
+    *   The tone should be professional and informative for LinkedIn, and more conversational and community-oriented for Facebook. For X, it should be very concise and punchy. For **Instagram**, the tone should be visually descriptive, inspiring, and may include emojis. The call-to-action should encourage engagement (e.g., asking a question, prompting users to tag a friend).
     *   For LinkedIn, incorporate a hook at the beginning and a call-to-action that aligns with the \`Primary Goal\`.
     *   For Facebook, use a more personal and direct tone, and a clear call-to-action that aligns with the \`Primary Goal\`.
 
@@ -81,6 +81,7 @@ Based on the provided input data, perform the following tasks and format your fi
     *   For **LinkedIn**, the hashtags should be specific, niche-focused, and professional, and should support the \`Primary Goal\` (e.g., #techforgood, #socialimpact).
     *   For **Facebook**, the hashtags can be broader and more community-oriented, and should also support the \`Primary Goal\` (e.g., #NGO, #CommunitySupport).
     *   For **X**, hashtags should be a mix of broad and specific, and trendy if applicable.
+    *   For **Instagram**, use a mix of popular, niche, and branded hashtags.
 
 **Output Format:**
 

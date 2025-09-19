@@ -23,7 +23,7 @@ import { Loader2, Sparkles, Link } from "lucide-react";
 const formSchema = z.object({
   topic: z.string().min(10, { message: "Topic must be at least 10 characters." }).max(200, { message: "Topic must be 200 characters or less." }),
   primaryGoal: z.string().min(10, { message: "Primary Goal must be at least 10 characters." }).max(200, { message: "Primary Goal must be 200 characters or less." }),
-  platform: z.enum(['Facebook', 'LinkedIn', 'X']),
+  platform: z.enum(['Facebook', 'LinkedIn', 'X', 'Instagram']),
   wordCount: z.coerce.number().int({ message: "Word count must be a whole number." }).min(10, { message: "Word count must be at least 10." }).max(500, { message: "Word count must be 500 or less." }),
   url: z.union([z.string().url({ message: "Please enter a valid URL." }), z.literal('')]),
 });
@@ -154,6 +154,7 @@ export default function PostCreatorForm() {
                             <SelectItem value="Facebook">Facebook</SelectItem>
                             <SelectItem value="LinkedIn">LinkedIn</SelectItem>
                             <SelectItem value="X">X (Twitter)</SelectItem>
+                            <SelectItem value="Instagram">Instagram</SelectItem>
                           </SelectContent>
                         </Select>
                         <FormMessage />

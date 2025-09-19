@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
-import { Facebook, Linkedin, Copy, Check } from "lucide-react";
+import { Facebook, Linkedin, Copy, Check, Instagram } from "lucide-react";
 
 const XIcon = () => (
     <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
@@ -15,13 +15,14 @@ const XIcon = () => (
 type PostPreviewProps = {
   postContent: string;
   wordCount: number;
-  platform: 'Facebook' | 'LinkedIn' | 'X';
+  platform: 'Facebook' | 'LinkedIn' | 'X' | 'Instagram';
 };
 
 const platformIcons: { [key in PostPreviewProps['platform']]: React.ReactNode } = {
   Facebook: <Facebook className="h-5 w-5 text-blue-600" />,
   LinkedIn: <Linkedin className="h-5 w-5 text-blue-700" />,
   X: <XIcon />,
+  Instagram: <Instagram className="h-5 w-5 text-pink-500" />,
 };
 
 export default function PostPreview({ postContent, wordCount, platform }: PostPreviewProps) {

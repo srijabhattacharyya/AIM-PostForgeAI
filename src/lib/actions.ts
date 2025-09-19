@@ -6,7 +6,7 @@ import { z } from "zod";
 const formSchema = z.object({
   topic: z.string(),
   primaryGoal: z.string(),
-  platform: z.enum(['Facebook', 'LinkedIn', 'X']),
+  platform: z.enum(['Facebook', 'LinkedIn', 'X', 'Instagram']),
   wordCount: z.number(),
   url: z.string().url().optional(),
 });
