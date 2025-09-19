@@ -73,13 +73,13 @@ Based on the provided input data, perform the following tasks and format your fi
     *   Create a post that is concise, engaging, and directly related to the \`Topic\`.
     *   Ensure the post's length is within the requested \`Word Count\`.
     *   The tone should be professional and informative for LinkedIn, and more conversational and community-oriented for Facebook. For X, it should be very concise and punchy.
-    *   For LinkedIn, incorporate a hook at the beginning and a call-to-action at the end.
-    *   For Facebook, use a more personal and direct tone.
+    *   For LinkedIn, incorporate a hook at the beginning and a call-to-action that aligns with the \`Primary Goal\`.
+    *   For Facebook, use a more personal and direct tone, and a clear call-to-action that aligns with the \`Primary Goal\`.
 
 2.  **Generate Relevant Hashtags:**
     *   Create a list of 5 to 7 relevant hashtags.
-    *   For **LinkedIn**, the hashtags should be specific, niche-focused, and professional (e.g., #techforgood, #socialimpact).
-    *   For **Facebook**, the hashtags can be broader and more community-oriented (e.g., #NGO, #CommunitySupport).
+    *   For **LinkedIn**, the hashtags should be specific, niche-focused, and professional, and should support the \`Primary Goal\` (e.g., #techforgood, #socialimpact).
+    *   For **Facebook**, the hashtags can be broader and more community-oriented, and should also support the \`Primary Goal\` (e.g., #NGO, #CommunitySupport).
     *   For **X**, hashtags should be a mix of broad and specific, and trendy if applicable.
 
 **Output Format:**
