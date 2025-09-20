@@ -1,5 +1,6 @@
 import PostCreatorForm from '@/components/post-creator-form';
 import { Sparkles } from 'lucide-react';
+import Link from 'next/link';
 
 export default function Home() {
   return (
@@ -15,6 +16,11 @@ export default function Home() {
           <p className="mt-4 max-w-2xl mx-auto text-lg text-muted-foreground">
             Craft compelling social media posts in seconds with the power of AI.
           </p>
+          <div className="mt-6">
+            <Link href="/about" className="text-sm text-primary hover:underline">
+              About this Project
+            </Link>
+          </div>
         </header>
         <PostCreatorForm />
       </main>
