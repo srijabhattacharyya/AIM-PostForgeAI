@@ -9,7 +9,7 @@ export default function AboutPage() {
         <div className="max-w-4xl mx-auto">
           <Link href="/" className="inline-flex items-center gap-2 text-sm text-primary hover:underline mb-6">
             <ArrowLeft className="h-4 w-4" />
-            Back to Home
+            Back
           </Link>
           <Card className="shadow-lg">
             <CardHeader>
