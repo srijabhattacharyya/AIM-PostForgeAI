@@ -16,7 +16,7 @@ export default function AboutPage() {
               <CardTitle className="text-3xl font-bold tracking-tight">Words From the Author</CardTitle>
             </CardHeader>
             <CardContent className="space-y-6 text-muted-foreground">
-              <div className="space-y-4">
+              <div className="space-y-4 text-justify">
                 <p>
                   Nonprofits and small organizations often struggle to maintain a strong social media presence due to limited staff, tight budgets, and the constant demand for fresh, engaging content. Crafting platform-specific posts, adding the right hashtags, and choosing the right tone requires both time and expertise—resources many NGOs lack. This results in irregular posting, low engagement, and missed opportunities to connect with supporters.
                 </p>
